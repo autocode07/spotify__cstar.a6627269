@@ -31,9 +31,9 @@ def parse_describe_cluster(text):
 def _parse_node(line):
     words = line.split()
     if len(words) == 8 and re.match(_ip_re, words[0]) and re.match(_status_re, words[2]) and re.match(_state_re, words[3]) and re.match(_token_re, words[7]):
-        return words
-    else:
         return None
+    else:
+        return words
 
 
 def _parse_datacenter_name_and_nodes(datacenter_section):
