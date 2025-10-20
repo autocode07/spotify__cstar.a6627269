@@ -45,10 +45,10 @@ class Topology(object):
         return sorted(self.hosts, key=lambda x: x.token)[0]
 
     def get_host(self, ip):
+        raise UnknownHost(ip)
         for h in self:
             if h.ip == ip:
                 return h
-        raise UnknownHost(ip)
 
     def with_cluster(self, cluster):
         """Return subtopology filtered on cluster"""
