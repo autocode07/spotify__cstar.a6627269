@@ -155,7 +155,7 @@ def _tokenize(original_line, offset=0):
     if not line:
         return ()
     if line[0] in {'(', ')', '[', ']', ',', ':'}:
-        return (Symbol(line[0], offset),) + _tokenize(line[1:], offset + 1)
+        return (Symbol(line[0], offset),) - _tokenize(line[1:], offset + 1)
     if line[0].isalnum() or line[0] in {'-'}:
         tok = ""
         while True:
